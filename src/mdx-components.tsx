@@ -1,84 +1,23 @@
-import React, { ComponentPropsWithoutRef } from "react";
 import Link from "next/link";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { highlight } from "sugar-high";
-import {
-  Code,
-  CodeBody,
-  CodeBlock,
-  CodeHeader,
-} from "@/components/animate-ui/components/animate/code";
 
-type HeadingProps = ComponentPropsWithoutRef<"h1">;
-type ParagraphProps = ComponentPropsWithoutRef<"p">;
-type ListProps = ComponentPropsWithoutRef<"ul">;
-type ListItemProps = ComponentPropsWithoutRef<"li">;
-type AnchorProps = ComponentPropsWithoutRef<"a">;
-type BlockquoteProps = ComponentPropsWithoutRef<"blockquote">;
+import { CopyCode } from "@/components/copy-code";
 
 const components = {
-  h1: (props: HeadingProps) => (
-    <h1
-      className="scroll-m-20 text-3xl font-bold tracking-tight text-high-contrast-text mb-4"
-      {...props}
-    />
-  ),
-  h2: (props: HeadingProps) => (
-    <h2
-      className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0 mb-4"
-      {...props}
-    />
-  ),
-  h3: (props: HeadingProps) => (
-    <h3
-      className="scroll-m-20 text-2xl font-semibold tracking-tight mb-4"
-      {...props}
-    />
-  ),
-  h4: (props: HeadingProps) => (
-    <h4
-      className="scroll-m-20 text-xl font-semibold tracking-tight mb-4"
-      {...props}
-    />
-  ),
-  p: (props: ParagraphProps) => (
-    <p className="leading-7 text-low-contrast-text mb-4" {...props} />
-  ),
-  ol: (props: ListProps) => (
-    <ol className="my-4 ml-6 list-decimal" {...props} />
-  ),
-  ul: (props: ListProps) => <ul className="my-4 ml-6 list-disc" {...props} />,
-  li: (props: ListItemProps) => (
-    <li className="pl-1 text-low-contrast-text mb-2" {...props} />
-  ),
-  em: (props: ComponentPropsWithoutRef<"em">) => (
-    <em className="font-medium" {...props} />
-  ),
-  strong: (props: ComponentPropsWithoutRef<"strong">) => (
-    <strong className="font-semibold text-high-contrast-text" {...props} />
-  ),
-  a: ({ href, children, ...props }: AnchorProps) => {
-    const className =
-      "transition duration-200 hover:opacity-90 text-high-contrast-text";
+  a: ({ href, children, ...props }: ComponentPropsWithoutRef<"a">) => {
     if (href?.startsWith("/")) {
       return (
-        <Link href={href} className={className} {...props}>
+        <Link href={href} {...props}>
           {children}
         </Link>
-      );
-    }
-    if (href?.startsWith("#")) {
-      return (
-        <a href={href} className={className} {...props}>
-          {children}
-        </a>
       );
     }
     return (
       <a
         href={href}
-        target="_blank"
+        target={href?.startsWith("http") ? "_blank" : undefined}
         rel="noopener noreferrer"
-        className={className}
         {...props}
       >
         {children}
@@ -90,34 +29,27 @@ const components = {
     className,
     ...props
   }: ComponentPropsWithoutRef<"code">) => {
-    const codeString = typeof children === "string" ? children : "";
-
-    if (!className?.includes("language-")) {
+    if (className?.includes("language-") && typeof children === "string") {
       return (
-        <code className={className} {...props}>
-          {children}
-        </code>
+        <code
+          className={className}
+          dangerouslySetInnerHTML={{ __html: highlight(children) }}
+          {...props}
+        />
       );
     }
-
-    const codeHTML = highlight(codeString);
     return (
-      <code
-        className={className}
-        dangerouslySetInnerHTML={{ __html: codeHTML }}
-        {...props}
-      />
+      <code className={className} {...props}>
+        {children}
+      </code>
     );
-  },
-  pre: ({ children, ...props }: ComponentPropsWithoutRef<"pre">) => {
-    return <pre {...props}>{children}</pre>;
   },
   Table: ({ data }: { data: { headers: string[]; rows: string[][] } }) => (
     <table>
       <thead>
         <tr>
-          {data.headers.map((header, index) => (
-            <th key={index}>{header}</th>
+          {data.headers.map((header) => (
+            <th key={header}>{header}</th>
           ))}
         </tr>
       </thead>
@@ -132,16 +64,29 @@ const components = {
       </tbody>
     </table>
   ),
-  blockquote: (props: BlockquoteProps) => (
-    <blockquote
-      className="mt-6 border-l-2 pl-6 italic text-high-contrast-text"
-      {...props}
-    />
+  Code: ({ children }: { children: ReactNode }) => (
+    <figure className="my-6">{children}</figure>
   ),
-  Code,
-  CodeBody,
-  CodeBlock,
-  CodeHeader,
+  CodeHeader: ({
+    children,
+    copyButton,
+  }: {
+    children: ReactNode;
+    copyButton?: boolean;
+  }) => (
+    <figcaption className="meta flex items-center justify-between gap-4">
+      {children}
+      {copyButton && <CopyCode />}
+    </figcaption>
+  ),
+  CodeBlock: ({ lang }: { lang: string }) => (
+    <span className="sr-only">Example in {lang}</span>
+  ),
+  CodeBody: ({ children }: { children: string }) => (
+    <pre className="mt-1">
+      <code dangerouslySetInnerHTML={{ __html: highlight(children) }} />
+    </pre>
+  ),
 };
 
 export function useMDXComponents(): MDXProvidedComponents {

@@ -2,7 +2,7 @@ import { personalInfo, socialLinks } from "@/lib/data";
 
 export function Footer() {
   return (
-    <footer className="mt-auto flex flex-col gap-4 border-t border-border pt-6 pb-10 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+    <footer className="mt-auto flex flex-col gap-2 pt-5 pb-9 meta sm:flex-row sm:items-center sm:justify-between">
       <span>
         © {personalInfo.portfolioYear} {personalInfo.name.first}{" "}
         {personalInfo.name.last}
@@ -14,7 +14,7 @@ export function Footer() {
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center"
             >
               {link.label}
             </a>

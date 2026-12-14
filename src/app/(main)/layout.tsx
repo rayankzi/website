@@ -12,7 +12,9 @@ export default function MainLayout({
   return (
     <PrimaryLayout>
       <Header />
-      <main className="flex flex-1 flex-col">{children}</main>
+      <main id="main" className="flex flex-1 flex-col">
+        {children}
+      </main>
       <Footer />
     </PrimaryLayout>
   );

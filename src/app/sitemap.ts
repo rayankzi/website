@@ -17,7 +17,7 @@ export default async function sitemap() {
 
   const postRoutes = await getBlogRoutes();
 
-  const otherRoutes = ["/", "/blog"].map((route) => ({
+  const otherRoutes = ["/", "/blog", "/projects"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: currentDate,
   }));

@@ -1,67 +1,61 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
+import { ResumeBullets } from "@/components/resume-bullets";
 import { projects } from "@/lib/data";
 
 export function ProjectsSection() {
   return (
-    <section
-      id="projects"
-      className="animate-enter flex scroll-mt-12 flex-col gap-6"
-      style={{ "--enter-delay": "400ms" } as React.CSSProperties}
-    >
-      <h2 className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-        Projects
-      </h2>
+    <section id="projects" className="section-grid scroll-mt-10">
+      <h2 className="section-heading">Projects</h2>
+      <div>
+        <ProjectList compact />
+        <Link href="/projects" className="text-link mt-4">
+          View projects <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+    </section>
+  );
+}
 
-      <ol className="border-t border-border">
-        {projects.map((project) => (
-          <li
-            key={project.title}
-            className="flex flex-col gap-3 border-b border-border py-4"
-          >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-              <div className="flex min-w-0 flex-col">
-                <span className="text-[1.0625rem] leading-snug text-foreground">
+export function ProjectList({ compact = false }: { compact?: boolean }) {
+  return (
+    <ul className={compact ? "space-y-8" : "space-y-16"}>
+      {projects.map((project) => {
+        const id = project.title.toLowerCase().replaceAll(" ", "-");
+        return (
+          <li key={id} id={id} className="scroll-mt-8">
+            {compact ? (
+              <a
+                href={`/projects#${id}`}
+                className="group block"
+                aria-label={`View ${project.title}`}
+              >
+                <h3 className="flex justify-between gap-3 leading-snug tracking-tight">
                   {project.title}
-                </span>
-                <span className="text-[0.9375rem] leading-snug text-muted-foreground">
-                  {project.description}
-                </span>
-              </div>
-              <span className="shrink-0 font-mono text-xs text-muted-foreground sm:pt-1">
-                {project.year}
-              </span>
-            </div>
-
-            {(project.tech.length > 0 || project.links.length > 0) && (
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground">
-                <span>{project.tech.join(" · ")}</span>
-                {project.links.length > 0 && (
-                  <ul className="flex gap-4">
-                    {project.links.map((link) => (
-                      <li key={link.href}>
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${project.title} ${link.label.toLowerCase()}`}
-                          className="group inline-flex items-center gap-1 transition-colors hover:text-foreground"
-                        >
-                          {link.label}
-                          <span
-                            aria-hidden="true"
-                            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          >
-                            ↗
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="mt-0.5 size-5 shrink-0"
+                  />
+                </h3>
+                <p className="mt-1 text-foreground">{project.description}</p>
+                <p className="meta mt-1">{project.dates}</p>
+              </a>
+            ) : (
+              <>
+                <h2 className="section-heading">{project.title}</h2>
+                <p className="meta mt-2">
+                  {[project.dates, project.role, project.location]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+                <p className="mt-3 font-bold">{project.tech.join(" · ")}</p>
+                <ResumeBullets bullets={project.bullets} className="mt-4" />
+              </>
             )}
           </li>
-        ))}
-      </ol>
-    </section>
+        );
+      })}
+    </ul>
   );
 }
