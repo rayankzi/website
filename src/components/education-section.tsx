@@ -2,59 +2,24 @@ import { education } from "@/lib/data";
 
 export function EducationSection() {
   return (
-    <section
-      id="education"
-      className="animate-enter flex scroll-mt-12 flex-col gap-6"
-      style={{ "--enter-delay": "320ms" } as React.CSSProperties}
-    >
-      <h2 className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-        Education
-      </h2>
-
-      <ol className="border-t border-border">
+    <section id="education" className="section-grid scroll-mt-10">
+      <h2 className="section-heading">Education</h2>
+      <div className="space-y-8">
         {education.map((item) => (
-          <li
-            key={`${item.university}-${item.year}`}
-            className="flex flex-col gap-3 border-b border-border py-4"
-          >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-              <div className="flex min-w-0 flex-col">
-                <span className="text-[1.0625rem] leading-snug text-foreground">
-                  {item.degree}
-                </span>
-                <span className="text-[0.9375rem] leading-snug text-muted-foreground">
-                  {item.university}
-                  {item.highlighted && (
-                    <>
-                      {" · "}
-                      <span className="italic">
-                        {item.highlighted.description}
-                      </span>
-                    </>
-                  )}
-                </span>
-              </div>
-              <span className="shrink-0 font-mono text-xs text-muted-foreground sm:pt-1">
-                {item.year}
-              </span>
-            </div>
-
-            <ul className="flex flex-col gap-2 text-[0.9375rem] leading-relaxed">
+          <div key={item.university}>
+            <h3 className="leading-snug tracking-tight">{item.university}</h3>
+            <p className="mt-0.5">{item.degree}</p>
+            <p className="meta mt-1">
+              {item.highlighted.description} · {item.year}
+            </p>
+            <div className="mt-4 space-y-2">
               {item.description.map((line) => (
-                <li key={line} className="flex gap-3 text-low-contrast-text">
-                  <span
-                    aria-hidden="true"
-                    className="pt-0.5 font-mono text-xs text-muted-foreground"
-                  >
-                    —
-                  </span>
-                  <span>{line}</span>
-                </li>
+                <p key={line}>{line}</p>
               ))}
-            </ul>
-          </li>
+            </div>
+          </div>
         ))}
-      </ol>
+      </div>
     </section>
   );
 }

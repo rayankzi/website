@@ -26,7 +26,7 @@ export const socialLinks = [
   { label: "GitHub", href: "https://github.com/rayankzi" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rayan-kazi-dev/" },
   { label: "Email", href: `mailto:${personalInfo.email}` },
-];
+] as const;
 
 export const skills = [
   "Next JS",
@@ -43,94 +43,103 @@ export interface WorkExperience {
   end?: string;
   role: string;
   company: string;
+  location: string;
   longBullets: string[];
 }
 
 export const workExperience: WorkExperience[] = [
   {
-    start: "2026-08",
-    role: "Technology Consultant",
-    company: "ASU Enterprise Technology",
-    longBullets: [
-      "Advised 20+ students and faculty members on software installation, technology selection, and best practices based on their individual needs",
-      "Maintained an 80% satisfaction rate by providing effective troubleshooting of software and connectivity issues",
-      "Reduced average response time by 20% by triaging requests and sending customers to consultants with relevant experience",
-    ],
-  },
-  {
-    start: "2026-08",
-    role: "UGLA – FSE 100",
-    company: "Ira A Fulton Schools of Engineering",
-    longBullets: [
-      "Supported foundational development of over 40+ first-year engineering students through personalized mentorship and technical guidance",
-      "Assisted students with hands-on Arduino projects and helped them troubleshoot hardware and software issues",
-      "Improved course delivery across 2 class sections by coordinating instruction with professor and other UGTAs",
-    ],
-  },
-  {
-    start: "2026-04",
+    company: "Data Mining and Reinforcement Learning Group @ ASU",
     role: "Undergraduate Research Assistant",
-    company: "DaRL Group",
+    location: "Tempe, AZ",
+    start: "2026-04",
     longBullets: [
-      "Expanded AI-generated presentation Python workflow by integrating 20+ new styles from widely used Claude Code Skills",
-      "Increased engagement by 30% through MathTex equation formatting in STEM-focused presentations",
-      "Improved visual consistency across 100% of AI-generated videos by introducing new unified style framework",
-      "Collaborated with 3 PhD students to elevate code quality and ensure seamless integration into published research",
+      "Expanded the slide-generation pipeline for the *Instructional Agents* paper (EACL 2026) to **30+** HTML/CSS presentation styles by adding an agent step that picks a style from course content and user preferences",
+      "Enabled offline HTML, PDF, and PPTX exports of LLM-generated Beamer (LaTeX) slides by engineering a Python renderer with Playwright-based export, verified by **180+** unit tests",
+      "Co-authored **AAAI 2027 Demo Track** paper *EduCAST*, a multi-agent LLM system that generates narrated educational videos, by building a shared Manim base scene that unified the look of lecture scenes and by rating generated videos for evaluation",
     ],
   },
   {
-    start: "2025-05",
-    role: "Mathematics Tutor",
+    company: "ASU Enterprise Technology",
+    role: "Technology Consultant",
+    location: "Tempe, AZ",
+    start: "2026-08",
+    longBullets: [
+      "Resolve software, account, and network issues for users of all technical levels by diagnosing root causes and explaining fixes in plain language",
+      "Help **15+** students and faculty each week get the right tools running by advising on software installation, technology selection, and best practices",
+      "Prepared the knowledge base for an in-development RAG support chatbot by cleaning and structuring **50+** past support tickets",
+    ],
+  },
+  {
+    company: "Ira A. Fulton Schools of Engineering, ASU",
+    role: "Undergraduate Learning Assistant (UGLA), FSE 100",
+    location: "Tempe, AZ",
+    start: "2026-08",
+    longBullets: [
+      "Mentor **40+** first-year engineering students across 2 sections of FSE 100 through hands-on team design projects",
+      "Guide students in debugging their Arduino builds by working with them through their sensor and motor circuits and C++ code",
+      "Planned **5** in-class sessions throughout the semester, including a stakeholder simulation, a campus/lab resource tour, and a resume workshop",
+    ],
+  },
+  {
     company: "Mathnasium",
+    role: "Mathematics Tutor",
+    location: "Chandler, AZ",
+    start: "2025-05",
+    end: "2026-08",
     longBullets: [
-      "Delivered personalized instruction to 30+ students spanning pre-algebra to advanced calculus",
-      "Designed and continuously refined individualized learning plans, catering to students' learning styles and ensuring progress throughout curriculum",
-      "Drove a 65% average improvement in student assessment scores and standardized assessments",
+      "Tutored 30+ students per week, from pre-algebra to advanced calculus, by adapting drop-in instruction to each student's learning style",
+      "Raised students' standardized test scores by 65% on average by running small-group review sessions",
+      "Ensured accurate Empowerment Scholarship Account (ESA) billing by verifying session and student details in spreadsheets before submitting invoices",
+      "Aligned instruction with state and school curriculum goals by developing and revising instructional materials and individualized learning plans, coordinating with center leadership and parents to track progress",
     ],
   },
   {
+    company: "EPICS @ ASU, Campus Maps",
+    role: "Backend Engineer",
+    location: "Tempe, AZ",
     start: "2026-01",
     end: "2026-05",
-    role: "Backend Engineer",
-    company: "EPICS — Campus Maps",
     longBullets: [
-      "Collaborated on app to help new ASU and visitors navigate the campus more easily",
-      "Sped up onboarding timeline by 3 weeks by transitioning corrupted backend system on Docker to Neon DB and Render deployments",
-      "Designed end-to-end documentation for the backend built with Python and FastAPI with 100% coverage",
-      "Successfully delivered app to ASU mobile app team",
+      "Delivered a campus navigation app to the ASU mobile app team to improve the visitor experience, by building its Python/FastAPI backend",
+      "Cut 3 weeks from the team's onboarding timeline by moving the backend from a broken Docker setup, whose database copy was missing, to Neon (PostgreSQL) and Render",
+      "Wrote end-to-end documentation covering 100% of the Python/FastAPI backend",
     ],
   },
   {
+    company: "Grand Canyon University",
+    role: "Research Intern",
+    location: "Phoenix, AZ",
     start: "2024-08",
     end: "2025-05",
-    role: "Independent Researcher",
-    company: "Grand Canyon University",
     longBullets: [
-      "Investigated how humans detect AI-generated phishing emails and whether detection rate depends on the LLM used; tested models were GPT, Claude, or Gemini",
-      "Found that human detection rate of AI emails to be 60%; also discovered insignificant relationship between LLM used to generate email and human detection rate",
-      "Presented findings in 5000 word research paper and 20 minute presentation given to multiple crowds",
+      "Tested whether people can spot AI-generated phishing emails by designing and running an independent, randomized survey experiment with 60 participants, then presenting the findings to 30+ attendees",
+      "Produced a pool of 3,000 phishing emails from GPT-4o, Claude 3.7 Sonnet, and Gemini 2.0 Flash by batch-requesting their APIs in Python with jailbreak prompts, keeping the most human-like by BLEU and ROUGE-1 score",
+      "Randomly assigned participants to 1 of 4 survey conditions (3 AI-generated emails, 1 human-written control) by building and deploying a routing website in front of Google Forms",
+      "Found that participants detected AI-written phishing emails only 62.5% of the time, not significantly better than chance (p = 0.114), with no difference across models (p = 0.808), using chi-square tests",
     ],
   },
   {
+    company: "We Care Act NYC",
+    role: "Software Engineering Intern",
+    location: "Remote",
     start: "2024-06",
     end: "2024-12",
-    role: "Software Engineering Intern",
-    company: "We Care Act NYC",
     longBullets: [
-      "Maintain EcoAccess website used by 500+ students and donors with Next JS and Tailwind",
-      "Implemented over 5 key features in new CRM for college consulting subsidiary of organization",
-      "Led development of organization internal tool to track 50+ donation and student computer requests daily",
+      "Shipped 5+ CRM features for the nonprofit's college consulting services, including authentication, task management, a kanban board, and real-time tutor–tutee syncing, by building them on Firebase",
+      "Maintained the EcoAccess website for 500+ students and donors using Next.js and Tailwind CSS",
+      "Led development of an internal tool that tracks 50+ donation and student computer requests daily",
     ],
   },
   {
+    company: "SitePoint",
+    role: "Content Intern",
+    location: "Remote",
     start: "2023-06",
     end: "2023-08",
-    role: "Content Intern",
-    company: "SitePoint",
     longBullets: [
-      "Pitched, wrote, and published articles related to web development, reaching 10,000+ developers",
-      "Generated significant developer engagement, with articles attaining trending status",
-      "Collaborated with the SitePoint editorial team to align content with their SEO strategy, contributing to the overall growth of their course platform's visibility",
+      "Reached 10,000+ developers by pitching, writing, and publishing web development articles, several of which reached trending status on the platform",
+      "Aligned articles with SitePoint's SEO strategy by partnering with the editorial team on keywords and structure",
     ],
   },
 ];
@@ -153,29 +162,38 @@ export const education = [
 
 export interface Project {
   title: string;
+  dates: string;
   description: string;
-  year: string;
   tech: string[];
-  links: { label: string; href: string }[];
+  role?: string;
+  location?: string;
+  bullets: string[];
 }
 
 export const projects: Project[] = [
   {
-    title: "Immerse",
-    description: "A Chrome extension that minimizes distractions for students.",
-    year: "2024",
-    tech: [],
-    links: [],
+    title: "Pennyshelf",
+    dates: "Nov 2026",
+    description:
+      "An AI invoice reader that checks totals and dates, with a dedicated invoice inbox for each store.",
+    tech: ["Python", "FastAPI", "React JS", "Typescript"],
+    bullets: [
+      "Built an AI invoice reader that matched every line total on **94%** of **50** messy receipt photos by pairing Claude Sonnet 5.5 with total and date checks",
+      "Held AI reading cost to **$0.02** per document by benchmarking Claude Sonnet and Haiku models on **62** sample invoices across 7 vendor formats",
+      "Removed **100%** of manual invoice entry for store owners by launching per-store invoice email inboxes with Postmark and Cloudflare R2",
+    ],
   },
   {
-    title: "Taskmaster",
+    title: "Meshtastic Weather Dashboard",
+    dates: "Aug 2026 to Present",
     description:
-      "An all-in-one task manager with batch task uploads, built for the Appwrite x Hashnode hackathon.",
-    year: "2023",
-    tech: ["Next.js", "Tailwind CSS", "Appwrite", "NextAuth"],
-    links: [
-      { label: "Live", href: "https://taskmaster-smoky.vercel.app/" },
-      { label: "Code", href: "https://github.com/rocketburst/taskmaster" },
+      "A dashboard that compares Meshtastic weather readings with government data to diagnose collection issues.",
+    tech: ["Python", "Numpy", "Pandas", "Streamlit"],
+    role: "Team Lead & Lead Engineer",
+    location: "Tempe, AZ",
+    bullets: [
+      "Led a team of **5** developers to build a dashboard that analyzes over **60,000** weather readings from Meshtastic nodes and compares them with government data",
+      "Pivoted project from a hardware build to a software dashboard to clearly diagnose issues with current Meshtastic nodes' weather data collection capabilities",
     ],
   },
 ];

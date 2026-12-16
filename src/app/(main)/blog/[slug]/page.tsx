@@ -2,16 +2,24 @@ import { getMDXMetadata } from "@/lib/mdx";
 import { formatDate } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
 import fs from "fs/promises";
+import { JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import path from "path";
-import { ViewTransition } from "react";
+import { PostList } from "@/components/post-list";
+
+const codeFont = JetBrains_Mono({
+  variable: "--font-code",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+});
 
 function calculateReadTime(content: string): string {
   const wordsPerMinute = 200;
   const words = content.trim().split(/\s+/).length;
   const minutes = Math.ceil(words / wordsPerMinute);
-  return `${minutes} mins`;
+  return `${minutes} min`;
 }
 
 export async function generateStaticParams() {
@@ -89,67 +97,27 @@ export default async function BlogPostPage({
     .slice(0, 3);
 
   return (
-    <article className="flex flex-col gap-10 py-10">
-      <Link
-        href="/blog"
-        className="group inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
-      >
-        <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
-        <span>Back to all posts</span>
+    <article className="min-w-0 pb-20">
+      <Link href="/blog" className="text-link">
+        <ArrowLeft aria-hidden="true" className="size-4" />
+        All writing
       </Link>
-
-      <header className="flex flex-col gap-5 border-b border-border pb-8">
-        <ViewTransition name={`blog-meta-${slug}`} share="morph">
-          <div className="text-sm text-muted-foreground">
-            {formatDate(metadata.date)} · {readTime}
-          </div>
-        </ViewTransition>
-        <ViewTransition name={`blog-title-${slug}`} share="morph">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
-            {metadata.title}
-          </h1>
-        </ViewTransition>
+      <header className="mt-6 mb-10">
+        <h1 className="section-heading sm:text-display sm:leading-[1.1] sm:tracking-[-0.055em]">
+          {metadata.title}
+        </h1>
+        <p className="meta mt-4">
+          {formatDate(metadata.date)} · {readTime} read
+        </p>
       </header>
-
-      <ViewTransition enter="slide-up" default="none">
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <Post />
-        </div>
-      </ViewTransition>
-
+      <div className={`prose ${codeFont.variable}`}>
+        <Post />
+      </div>
       {relatedPosts.length > 0 && (
-        <ViewTransition enter="slide-up" default="none">
-        <section className="flex flex-col gap-5 border-t border-border pt-8">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            You might also like
-          </h2>
-          <div className="flex flex-col">
-            {relatedPosts.map((post) => {
-              const relatedSlug = post.href.split("/").pop();
-              return (
-                <Link
-                  key={post.href}
-                  href={post.href}
-                  className="group -mx-3 flex rounded-md border border-transparent px-3 py-4 transition-all duration-300 hover:border-border hover:bg-accent/40 hover:px-5"
-                >
-                  <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <ViewTransition name={`blog-title-${relatedSlug}`} share="morph">
-                      <h3 className="font-medium text-foreground transition-colors duration-300 group-hover:text-muted-foreground">
-                        {post.title}
-                      </h3>
-                    </ViewTransition>
-                    <ViewTransition name={`blog-meta-${relatedSlug}`} share="morph">
-                      <span className="text-sm text-muted-foreground">
-                        {formatDate(post.date)}
-                      </span>
-                    </ViewTransition>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+        <section className="mt-16">
+          <h2 className="section-heading mb-7">More writing</h2>
+          <PostList posts={relatedPosts} />
         </section>
-        </ViewTransition>
       )}
     </article>
   );

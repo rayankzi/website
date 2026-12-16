@@ -1,352 +1,202 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+@source "./**/*.tsx";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-newsreader);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--muted-ink);
+  --color-ember: var(--ember);
+  --color-available: var(--available);
   --breakpoint-xs: 30rem;
-
-  --color-low-contrast-text: var(--low-contrast-text);
-  /* --muted-text: hsla(0, 0%, 38%, 1); */
-  --color-high-contrast-text: var(--high-contrast-text);
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-section: 1.625rem;
+  --text-display: 3.25rem;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.986 0.003 85);
-  --foreground: oklch(0.2 0.006 60);
-  --card: oklch(0.995 0.002 85);
-  --card-foreground: oklch(0.2 0.006 60);
-  --popover: oklch(0.995 0.002 85);
-  --popover-foreground: oklch(0.2 0.006 60);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.53 0.008 60);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.905 0.005 80);
-  --input: oklch(0.905 0.005 80);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --low-contrast-text: oklch(0.38 0.007 60);
-  --high-contrast-text: oklch(0.2 0.006 60);
-
-  --sh-class: #2d5e9d;
-  --sh-identifier: #354150;
-  --sh-sign: #8996a3;
-  --sh-string: #008a7c;
-  --sh-keyword: #c2410c;
-  --sh-comment: #8a7f7f;
-  --sh-jsxliterals: #6266d1;
-  --sh-property: #0550ae;
-  --sh-entity: #9a6700;
+  --paper: #faf9f6;
+  --ink: #201f1d;
+  --muted-ink: #686561;
+  --ember: #b34119;
+  --available: #27714f;
 }
 
 .dark {
-  --background: oklch(0.165 0.003 60);
-  --foreground: oklch(0.94 0.004 85);
-  --card: oklch(0.2 0.003 60);
-  --card-foreground: oklch(0.94 0.004 85);
-  --popover: oklch(0.2 0.003 60);
-  --popover-foreground: oklch(0.94 0.004 85);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.66 0.006 70);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --low-contrast-text: oklch(0.78 0.005 80);
-  --high-contrast-text: oklch(0.94 0.004 85);
-
-  --sh-class: #7aa2f7;
-  --sh-identifier: #c0caf5;
-  --sh-sign: #89ddff;
-  --sh-string: #9ece6a;
-  --sh-keyword: #bb9af7;
-  --sh-comment: #565f89;
-  --sh-jsxliterals: #7aa2f7;
-  --sh-property: #73daca;
-  --sh-entity: #e0af68;
+  --paper: #151619;
+  --ink: #f6f5ef;
+  --muted-ink: #afafac;
+  --ember: #ff9468;
+  --available: #74c99f;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background font-serif text-foreground;
+    @apply bg-background font-sans text-base text-foreground;
+    line-height: 1.6;
+    font-synthesis: none;
+    letter-spacing: -0.015em;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold;
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  b,
+  strong {
+    font-weight: 700;
+  }
+
+  em,
+  i {
+    font-style: normal;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
   :focus-visible {
-    @apply outline-foreground;
+    outline: 2px solid var(--ember);
+    outline-offset: 4px;
   }
+
   ::selection {
-    @apply bg-foreground text-background;
-  }
-  p {
-    @apply text-low-contrast-text;
-  }
-}
-
-@layer utilities {
-  /* Staggered entrance: set --enter-delay inline to offset each block */
-  .animate-enter {
-    animation: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: var(--enter-delay, 0ms);
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  /* Quicker variant for swapping content in place */
-  .animate-swap {
-    animation: enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  a:hover,
+  button:hover {
+    color: var(--ember);
   }
 
-  @keyframes enter {
-    from {
-      opacity: 0;
-      filter: blur(4px);
-      transform: translateY(8px);
-    }
+  kbd,
+  samp {
+    font-family: inherit;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .animate-enter,
-    .animate-swap {
-      animation: none;
-    }
+  pre,
+  code {
+    @apply text-sm font-normal;
+    font-family: var(--font-code, ui-monospace), monospace;
+    font-variant-ligatures: none;
+    letter-spacing: normal;
   }
 
-  .animate-fade-in-up {
-    animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pre {
+    @apply my-5 max-w-full overflow-x-auto;
+    white-space: pre;
+    line-height: 1.65;
+    tab-size: 2;
   }
 
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  pre code {
+    line-height: inherit;
+  }
+
+  code:not(pre code) {
+    color: var(--ember);
   }
 }
 
-/* For WebKit-based browsers */
-::-webkit-scrollbar {
-  width: 12px; /* Adjust scrollbar width here */
-}
-::-webkit-scrollbar-track {
-  background: transparent; /* Remove background color */
-}
-::-webkit-scrollbar-thumb {
-  background-color: darkgrey; /* Customize the scrollbar color */
-  border-radius: 10px; /* Roundness of the scrollbar */
-  border: 3px solid transparent; /* Space around the thumb */
-}
-/* For Firefox browsers */
-* {
-  scrollbar-width: thin; /* Adjust scrollbar width */
-  scrollbar-color: darkgrey transparent; /* Customize scrollbar and track color */
-}
-
-body {
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
-}
-
-
-/* Code block styles with sugar-high */
-pre {
-  background-color: oklch(0.985 0 0);
-  /* border: 1px solid var(--border); */
-  border-radius: 0.5rem;
-  color: var(--foreground);
-  overflow-x: auto;
-  padding: 1rem;
-  margin: 1.5rem 0;
-}
-
-.dark pre {
-  background-color: #24292e;
-  border-color: transparent;
-}
-
-pre::-webkit-scrollbar {
-  display: none;
-}
-
-pre {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-code {
-  font-size: 14px;
-  /* font-family: var(--font-geist-mono); */
-}
-
-/* Inline code styling */
-code:not(pre code) {
-  padding: 0.2em 0.4em;
-  border-radius: 0.3em;
-  background-color: var(--muted);
-  border: 1px solid var(--border);
-  color: var(--foreground);
-  font-family: var(--font-geist-mono);
-  font-weight: 500;
-}
-
-pre code {
-  background-color: transparent;
-  padding: 0;
-  margin: 0;
-  border: none;
-  color: inherit;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-/* Sugar-high syntax highlighting token styles */
-pre code span {
-  font-weight: 500;
-}
-
-code:not(pre code) span {
-  font-weight: 500;
-  color: inherit;
-}
-
-input[type="text"],
-input[type="email"] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-:root {
-  --duration-exit: 150ms;
-  --duration-enter: 210ms;
-}
-
-::view-transition-group(.morph) {
-  animation-duration: 400ms;
-}
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-@keyframes via-blur {
-  30% {
-    filter: blur(3px);
+@layer components {
+  .section-heading {
+    @apply text-section font-bold leading-tight tracking-[-0.045em];
   }
-}
 
-::view-transition-new(.slide-up) {
-  animation:
-    var(--duration-enter) ease-in var(--duration-exit) both vt-fade,
-    400ms ease-in both vt-slide-y;
-}
-@keyframes vt-fade {
-  from {
-    filter: blur(3px);
-    opacity: 0;
+  .page-heading {
+    @apply text-display font-bold leading-[1.06] tracking-[-0.055em];
+    word-spacing: 0.04em;
   }
-  to {
-    filter: blur(0);
-    opacity: 1;
-  }
-}
-@keyframes vt-slide-y {
-  from {
-    transform: translateY(10px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+  .meta {
+    @apply text-sm leading-normal text-muted-foreground;
+    letter-spacing: 0;
+  }
+
+  .section-grid {
+    @apply grid gap-y-5 md:grid-cols-[12.5rem_minmax(0,1fr)];
+  }
+
+  .landscape {
+    background: url("/images/phoenix-day.png") 94% center / cover;
+    image-rendering: pixelated;
+  }
+
+  .dark .landscape {
+    background-image: url("/images/phoenix-night.png");
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-1 text-sm font-bold;
+  }
+
+  .prose {
+    overflow-wrap: anywhere;
+    --sh-class: var(--ink);
+    --sh-identifier: var(--ink);
+    --sh-sign: var(--muted-ink);
+    --sh-string: var(--available);
+    --sh-keyword: var(--ember);
+    --sh-comment: var(--muted-ink);
+    --sh-jsxliterals: var(--ink);
+    --sh-property: var(--ink);
+    --sh-entity: var(--ember);
+  }
+
+  .prose > :is(h1, h2, h3, h4) {
+    margin-block: 2.5rem 1rem;
+  }
+
+  .prose > :is(h1, h2) {
+    @apply text-section tracking-[-0.045em];
+  }
+
+  .prose :is(p, ol, ul, blockquote) {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose :is(ol, ul) {
+    padding-left: 1.25rem;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose ul {
+    list-style: disc;
+  }
+  .prose li {
+    margin-block: 0.5rem;
+  }
+  .prose blockquote {
+    color: var(--muted-ink);
+  }
+  .prose a {
+    @apply text-ember underline underline-offset-4;
+  }
+  .prose a:hover {
+    color: var(--ink);
+  }
+  .prose table {
+    @apply block overflow-x-auto text-left;
+  }
+  .prose :is(td, th) {
+    @apply py-2 pr-5;
   }
 }

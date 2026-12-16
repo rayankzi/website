@@ -1,81 +1,76 @@
-import {
-  ExperienceTimeline,
-  type TimelineItem,
-} from "@/components/experience-timeline";
-import { personalInfo, workExperience } from "@/lib/data";
-import { formatYearMonth, parseYearMonth } from "@/lib/utils";
+"use client";
 
-function toMonths(date: Date) {
-  return date.getUTCFullYear() * 12 + date.getUTCMonth();
-}
+import { ChevronDown, Minus, Plus } from "lucide-react";
+import { useState } from "react";
+
+import { ResumeBullets } from "@/components/resume-bullets";
+import { workExperience } from "@/lib/data";
+import { cn, formatYearMonth } from "@/lib/utils";
+
+const initialRoleCount = 4;
 
 export function ExperienceSection() {
-  const now = new Date();
-  // Fractional month position of today, used for the marker and ongoing roles
-  const today = toMonths(now) + (now.getUTCDate() - 1) / 31;
-
-  const firstYear = Math.min(
-    ...workExperience.map((item) =>
-      parseYearMonth(item.start).getUTCFullYear(),
-    ),
-  );
-  const lastYear = now.getUTCFullYear() + 1;
-  const rangeStart = firstYear * 12;
-  const rangeLength = lastYear * 12 - rangeStart;
-  const toPercent = (months: number) =>
-    ((months - rangeStart) / rangeLength) * 100;
-
-  const items: TimelineItem[] = workExperience.map((item, index) => {
-    const start = toMonths(parseYearMonth(item.start));
-    // End months are inclusive, so a role ending in May fills through May
-    const end = item.end ? toMonths(parseYearMonth(item.end)) + 1 : today;
-
-    return {
-      id: `experience-${index}`,
-      role: item.role,
-      company: item.company,
-      bullets: item.longBullets,
-      dateLabel: `${formatYearMonth(item.start)} — ${item.end ? formatYearMonth(item.end) : "Now"}`,
-      ongoing: !item.end,
-      left: toPercent(start),
-      width: toPercent(end) - toPercent(start),
-    };
-  });
-
-  const years = Array.from(
-    { length: lastYear - firstYear },
-    (_, index) => firstYear + index,
-  ).map((year) => ({ year, left: toPercent(year * 12) }));
+  const [showAll, setShowAll] = useState(false);
+  const roles = showAll
+    ? workExperience
+    : workExperience.slice(0, initialRoleCount);
 
   return (
-    <section
-      id="experience"
-      className="animate-enter flex scroll-mt-12 flex-col gap-6"
-      style={{ "--enter-delay": "240ms" } as React.CSSProperties}
-    >
-      <header className="flex items-baseline justify-between font-mono text-xs tracking-wide text-muted-foreground uppercase">
-        <h2>Experience</h2>
-        <a
-          href={personalInfo.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-1 transition-colors hover:text-foreground"
-        >
-          Resume
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    <section id="experience" className="section-grid scroll-mt-10">
+      <h2 className="section-heading">Experience</h2>
+      <div>
+        <ul id="roles" className="space-y-8">
+          {roles.map(({ company, role, location, start, end, longBullets }) => (
+            <li key={`${company}-${start}`}>
+              <details className="group">
+                <summary className="flex list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                  <span className="flex flex-col gap-0.5">
+                    <span className="font-bold leading-snug tracking-tight group-open:text-ember group-hover:text-ember">
+                      {company}
+                    </span>
+                    <span className="leading-snug">{role}</span>
+                    <span className="meta mt-1">
+                      <time dateTime={start}>{formatYearMonth(start)}</time>
+                      {" to "}
+                      {end ? (
+                        <time dateTime={end}>{formatYearMonth(end)}</time>
+                      ) : (
+                        "Present"
+                      )}
+                      {" · "}
+                      {location}
+                    </span>
+                  </span>
+                  <Plus
+                    aria-hidden="true"
+                    className="mt-0.5 size-5 shrink-0 text-muted-foreground group-open:hidden group-hover:text-ember"
+                  />
+                  <Minus
+                    aria-hidden="true"
+                    className="mt-0.5 hidden size-5 shrink-0 text-ember group-open:block"
+                  />
+                </summary>
+                <ResumeBullets bullets={longBullets} className="mt-4" />
+              </details>
+            </li>
+          ))}
+        </ul>
+        {workExperience.length > initialRoleCount && (
+          <button
+            type="button"
+            className="text-link mt-4"
+            aria-controls="roles"
+            aria-expanded={showAll}
+            onClick={() => setShowAll(!showAll)}
           >
-            ↗
-          </span>
-        </a>
-      </header>
-
-      <ExperienceTimeline
-        items={items}
-        years={years}
-        today={toPercent(today)}
-      />
+            {showAll ? "Show fewer roles" : "Show earlier roles"}
+            <ChevronDown
+              aria-hidden="true"
+              className={cn("size-4", showAll && "rotate-180")}
+            />
+          </button>
+        )}
+      </div>
     </section>
   );
 }

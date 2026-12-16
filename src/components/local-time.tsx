@@ -5,19 +5,18 @@ import { useSyncExternalStore } from "react";
 const timeFormatter = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
-  second: "2-digit",
   timeZone: "America/Phoenix",
 });
 
 function subscribe(onChange: () => void) {
   let timeout: ReturnType<typeof setTimeout>;
 
-  // Schedule each tick on the next whole second so the display never skips or lags a second
+  // Schedule each tick on the next whole minute so the display never skips or lags a second
   const tick = () => {
     onChange();
-    timeout = setTimeout(tick, 1000 - (Date.now() % 1000));
+    timeout = setTimeout(tick, 60000 - (Date.now() % 60000));
   };
-  timeout = setTimeout(tick, 1000 - (Date.now() % 1000));
+  timeout = setTimeout(tick, 60000 - (Date.now() % 60000));
 
   return () => clearTimeout(timeout);
 }

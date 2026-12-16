@@ -21,3 +21,10 @@ requirements. Do this automatically without being asked.**
 # Workflow
 
 - Do NOT run `bun run build` as a verification measure once you are done with a text, only remind the user to do so
+
+## Website design
+
+- Use a proportional sans font for the site and regular-weight monospace for code examples. Avoid Inter, Geist, and serif fonts.
+- Use only Regular and Bold, with at most four text sizes. Keep each theme to two accent colors and three neutral shades.
+- Use spacing and alignment to group content. Avoid dividers, decorative borders, pills, complex line art, and animation.
+- Place useful metadata beneath the relevant content. Avoid em dashes.
