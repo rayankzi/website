@@ -133,6 +133,10 @@
     @apply grid gap-y-5 md:grid-cols-[12.5rem_minmax(0,1fr)];
   }
 
+  .section-grid:has(> .section-heading) {
+    @apply md:items-baseline;
+  }
+
   .landscape {
     background: url("/images/phoenix-day.png") 94% center / cover;
     image-rendering: pixelated;

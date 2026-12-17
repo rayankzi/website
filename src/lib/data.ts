@@ -147,14 +147,13 @@ export const workExperience: WorkExperience[] = [
 export const education = [
   {
     year: "May 2028",
-    degree: "Bachelor of Science, Computer Science",
+    degree: "Bachelor of Science, Computer Science (Artificial Intelligence)",
     university: "Arizona State University",
     highlighted: {
       text: "Honors",
       description: "Barrett, the Honors College",
     },
     description: [
-      "Concentration: Artificial Intelligence",
       "Relevant Coursework: Data Structures and Algorithms, Cybersecurity, Engineering Statistics and Probability, Applied Linear Algebra",
     ],
   },
