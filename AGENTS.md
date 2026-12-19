@@ -25,6 +25,8 @@ requirements. Do this automatically without being asked.**
 ## Website design
 
 - Use a proportional sans font for the site and regular-weight monospace for code examples. Avoid Inter, Geist, and serif fonts.
-- Use only Regular and Bold, with at most four text sizes. Keep each theme to two accent colors and three neutral shades.
-- Use spacing and alignment to group content. Avoid dividers, decorative borders, pills, complex line art, and animation.
-- Place useful metadata beneath the relevant content. Avoid em dashes.
+- Use only Regular and Bold, with at most four text sizes. Keep each theme to two accent colors, three neutral shades, and one `line` color for card borders.
+- Group home page entries in cards with a thin `line` border and `rounded-lg` corners. Work and education share one tabbed card, where a thin rail connects the logos. Elsewhere, group content with spacing and alignment.
+- Avoid other dividers and borders, pills, complex line art, and animation.
+- Keep home page text short: one sentence per role and one per project. Full details belong on the Work and Projects pages.
+- Place useful metadata beneath the relevant content. In the tabbed card, dates sit at the right of the role or degree line. Avoid em dashes.
