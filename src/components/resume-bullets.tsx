@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 // Preserve emphasis from the career bank without rendering raw HTML.
-function formatBullet(text: string) {
+export function formatBullet(text: string) {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) => {
     if (part.startsWith("**")) {
       return (

@@ -1,76 +1,122 @@
-"use client";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
-import { ChevronDown, Minus, Plus } from "lucide-react";
-import { useState } from "react";
+import { formatBullet, ResumeBullets } from "@/components/resume-bullets";
+import { Timeline, TimelineItem } from "@/components/timeline";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { education, workExperience, type WorkExperience } from "@/lib/data";
+import { formatYearMonth, slugify } from "@/lib/utils";
 
-import { ResumeBullets } from "@/components/resume-bullets";
-import { workExperience } from "@/lib/data";
-import { cn, formatYearMonth } from "@/lib/utils";
+function RoleDates({ start, end }: WorkExperience) {
+  return (
+    <>
+      <time dateTime={start}>{formatYearMonth(start)}</time>
+      {" to "}
+      {end ? <time dateTime={end}>{formatYearMonth(end)}</time> : "Present"}
+    </>
+  );
+}
 
-const initialRoleCount = 4;
+function WorkTimeline() {
+  return (
+    <>
+      <Timeline>
+        {workExperience
+          .filter((item) => !item.end)
+          .map((item) => (
+            <TimelineItem
+              key={item.company}
+              logo={item.logo}
+              title={
+                <Link href={`/work#${slugify(item.company)}`}>
+                  {item.company}
+                </Link>
+              }
+              subtitle={item.role}
+              date={<RoleDates {...item} />}
+            >
+              {item.summary && <p>{formatBullet(item.summary)}</p>}
+            </TimelineItem>
+          ))}
+      </Timeline>
+      <Link href="/work" className="text-link mt-2">
+        See all roles <ArrowRight aria-hidden="true" className="size-4" />
+      </Link>
+    </>
+  );
+}
+
+function EducationTimeline() {
+  return (
+    <Timeline>
+      {education.map((item) => (
+        <TimelineItem
+          key={item.university}
+          logo={item.logo}
+          title={item.university}
+          subtitle={item.degree}
+          date={item.year}
+        >
+          <p>{item.highlighted.description}</p>
+          <p className="meta">
+            Taken Coursework: {item.coursework.join(", ")}
+          </p>
+        </TimelineItem>
+      ))}
+    </Timeline>
+  );
+}
+
+const tabs = [
+  { value: "work", label: "Work", Panel: WorkTimeline },
+  { value: "education", label: "Education", Panel: EducationTimeline },
+];
 
 export function ExperienceSection() {
-  const [showAll, setShowAll] = useState(false);
-  const roles = showAll
-    ? workExperience
-    : workExperience.slice(0, initialRoleCount);
-
   return (
-    <section id="experience" className="section-grid scroll-mt-10">
-      <h2 className="section-heading">Experience</h2>
-      <div>
-        <ul id="roles" className="space-y-8">
-          {roles.map(({ company, role, location, start, end, longBullets }) => (
-            <li key={`${company}-${start}`}>
-              <details className="group">
-                <summary className="flex list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
-                  <span className="flex flex-col gap-0.5">
-                    <span className="font-bold leading-snug tracking-tight group-open:text-ember group-hover:text-ember">
-                      {company}
-                    </span>
-                    <span className="leading-snug">{role}</span>
-                    <span className="meta mt-1">
-                      <time dateTime={start}>{formatYearMonth(start)}</time>
-                      {" to "}
-                      {end ? (
-                        <time dateTime={end}>{formatYearMonth(end)}</time>
-                      ) : (
-                        "Present"
-                      )}
-                      {" · "}
-                      {location}
-                    </span>
-                  </span>
-                  <Plus
-                    aria-hidden="true"
-                    className="mt-0.5 size-5 shrink-0 text-muted-foreground group-open:hidden group-hover:text-ember"
-                  />
-                  <Minus
-                    aria-hidden="true"
-                    className="mt-0.5 hidden size-5 shrink-0 text-ember group-open:block"
-                  />
-                </summary>
-                <ResumeBullets bullets={longBullets} className="mt-4" />
-              </details>
-            </li>
+    <section aria-labelledby="experience" className="scroll-mt-10">
+      <h2 id="experience" className="sr-only">
+        Work and education
+      </h2>
+      <Tabs defaultValue="work">
+        <TabsList className="grid h-auto w-full grid-cols-2 bg-line p-1">
+          {tabs.map(({ value, label }) => (
+            <TabsTrigger
+              key={value}
+              value={value}
+              className="min-h-10 border-0 font-bold text-muted-foreground shadow-none transition-none focus-visible:outline-2 focus-visible:outline-ember data-[state=active]:text-foreground data-[state=active]:shadow-none"
+            >
+              {label}
+            </TabsTrigger>
           ))}
-        </ul>
-        {workExperience.length > initialRoleCount && (
-          <button
-            type="button"
-            className="text-link mt-4"
-            aria-controls="roles"
-            aria-expanded={showAll}
-            onClick={() => setShowAll(!showAll)}
-          >
-            {showAll ? "Show fewer roles" : "Show earlier roles"}
-            <ChevronDown
-              aria-hidden="true"
-              className={cn("size-4", showAll && "rotate-180")}
-            />
-          </button>
-        )}
-      </div>
+        </TabsList>
+        {tabs.map(({ value, Panel }) => (
+          <TabsContent key={value} value={value}>
+            <Panel />
+          </TabsContent>
+        ))}
+      </Tabs>
     </section>
+  );
+}
+
+export function ExperienceList() {
+  return (
+    <ul className="space-y-16">
+      {workExperience.map((item) => (
+        <li
+          key={item.company}
+          id={slugify(item.company)}
+          className="scroll-mt-8"
+        >
+          <h2 className="section-heading">{item.company}</h2>
+          <p className="mt-2">{item.role}</p>
+          <p className="meta mt-1">
+            <RoleDates {...item} /> · {item.location}
+          </p>
+          <ResumeBullets bullets={item.longBullets} className="mt-4" />
+        </li>
+      ))}
+    </ul>
   );
 }

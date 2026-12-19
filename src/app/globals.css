@@ -10,6 +10,7 @@
   --color-muted-foreground: var(--muted-ink);
   --color-ember: var(--ember);
   --color-available: var(--available);
+  --color-line: var(--line);
   --breakpoint-xs: 30rem;
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
@@ -23,6 +24,7 @@
   --muted-ink: #686561;
   --ember: #b34119;
   --available: #27714f;
+  --line: color-mix(in oklab, var(--ink) 13%, var(--paper));
 }
 
 .dark {
@@ -131,6 +133,47 @@
 
   .section-grid {
     @apply grid gap-y-5 md:grid-cols-[12.5rem_minmax(0,1fr)];
+  }
+
+  /* Equal cards that stack on their own when there is no room */
+  .project-cards {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+
+  /* The whole entry is clickable through its title link */
+  .entry {
+    position: relative;
+  }
+
+  .entry-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .entry-link:focus-visible {
+    outline: 2px solid transparent;
+  }
+
+  .entry:has(.entry-link:focus-visible) {
+    outline: 2px solid var(--ember);
+    outline-offset: 4px;
+  }
+
+  .entry:active .entry-link {
+    color: var(--ember);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .entry:hover .entry-link {
+      color: var(--ember);
+    }
+  }
+
+  .entry-description {
+    @apply leading-normal;
+    margin-block-start: 0.125rem;
   }
 
   .landscape {

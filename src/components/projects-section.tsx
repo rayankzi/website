@@ -1,61 +1,74 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ResumeBullets } from "@/components/resume-bullets";
 import { projects } from "@/lib/data";
+import { slugify } from "@/lib/utils";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="section-grid scroll-mt-10">
-      <h2 className="section-heading">Projects</h2>
-      <div>
-        <ProjectList compact />
-        <Link href="/projects" className="text-link mt-4">
+    <section aria-labelledby="projects">
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="projects" className="section-heading">
+          Projects
+        </h2>
+        <Link href="/projects" className="text-link">
           View projects <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
+      <ul className="project-cards mt-4">
+        {projects.map(({ title, description, image, tech }) => (
+          <li
+            key={title}
+            className="entry overflow-clip rounded-lg border border-line"
+          >
+            <Image
+              src={image.url}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              unoptimized
+              className="aspect-16/10 w-full object-cover object-top"
+            />
+            <div className="p-5">
+              <h3 className="leading-snug tracking-tight">
+                <Link
+                  href={`/projects#${slugify(title)}`}
+                  className="entry-link"
+                >
+                  {title}
+                </Link>
+              </h3>
+              <p className="entry-description">{description}</p>
+              <p className="meta mt-3">{tech.join(" · ")}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-export function ProjectList({ compact = false }: { compact?: boolean }) {
+export function ProjectList() {
   return (
-    <ul className={compact ? "space-y-8" : "space-y-16"}>
-      {projects.map((project) => {
-        const id = project.title.toLowerCase().replaceAll(" ", "-");
-        return (
-          <li key={id} id={id} className="scroll-mt-8">
-            {compact ? (
-              <a
-                href={`/projects#${id}`}
-                className="group block"
-                aria-label={`View ${project.title}`}
-              >
-                <h3 className="flex justify-between gap-3 leading-snug tracking-tight">
-                  {project.title}
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="mt-0.5 size-5 shrink-0"
-                  />
-                </h3>
-                <p className="mt-1 text-foreground">{project.description}</p>
-                <p className="meta mt-1">{project.dates}</p>
-              </a>
-            ) : (
-              <>
-                <h2 className="section-heading">{project.title}</h2>
-                <p className="meta mt-2">
-                  {[project.dates, project.role, project.location]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-                <p className="mt-3 font-bold">{project.tech.join(" · ")}</p>
-                <ResumeBullets bullets={project.bullets} className="mt-4" />
-              </>
-            )}
-          </li>
-        );
-      })}
+    <ul className="space-y-16">
+      {projects.map((project) => (
+        <li
+          key={project.title}
+          id={slugify(project.title)}
+          className="scroll-mt-8"
+        >
+          <h2 className="section-heading">{project.title}</h2>
+          <p className="meta mt-2">
+            {[project.dates, project.role, project.location]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          <p className="mt-3 font-bold">{project.tech.join(" · ")}</p>
+          <ResumeBullets bullets={project.bullets} className="mt-4" />
+        </li>
+      ))}
     </ul>
   );
 }
