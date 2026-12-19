@@ -43,7 +43,7 @@ export function TimelineItem({
       </div>
       <div className="min-w-0 flex-1 pb-9 group-last:pb-0">
         <h3 className="leading-snug tracking-tight">{title}</h3>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <div className="entry-description flex flex-wrap items-baseline justify-between gap-x-4">
           <p className="text-muted-foreground">{subtitle}</p>
           <p className="meta">{date}</p>
         </div>

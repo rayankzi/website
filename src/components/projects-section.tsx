@@ -40,7 +40,7 @@ export function ProjectsSection() {
                   {title}
                 </Link>
               </h3>
-              <p className="mt-1">{description}</p>
+              <p className="entry-description">{description}</p>
               <p className="meta mt-3">{tech.join(" · ")}</p>
             </div>
           </li>

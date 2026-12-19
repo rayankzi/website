@@ -171,6 +171,11 @@
     }
   }
 
+  .entry-description {
+    @apply leading-normal;
+    margin-block-start: 0.125rem;
+  }
+
   .landscape {
     background: url("/images/phoenix-day.png") 94% center / cover;
     image-rendering: pixelated;

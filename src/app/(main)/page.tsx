@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-14 pb-20 md:gap-20">
+    <div className="flex flex-col gap-14 pb-20 md:gap-16">
       <IntroSection />
       <ExperienceSection />
       <ProjectsSection />
