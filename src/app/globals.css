@@ -133,8 +133,19 @@
     @apply grid gap-y-5 md:grid-cols-[12.5rem_minmax(0,1fr)];
   }
 
-  .section-grid:has(> .section-heading) {
-    @apply md:items-baseline;
+  @variant md {
+    .section-grid:has(> .section-heading) {
+      @apply items-baseline;
+    }
+
+    .section-grid > .section-heading {
+      @apply text-base leading-snug tracking-tight text-muted-foreground;
+    }
+  }
+
+  .entry-description {
+    @apply leading-normal;
+    margin-block-start: 0.125rem;
   }
 
   .landscape {

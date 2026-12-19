@@ -8,7 +8,7 @@ export function EducationSection() {
         {education.map((item) => (
           <div key={item.university}>
             <h3 className="leading-snug tracking-tight">{item.university}</h3>
-            <p className="mt-0.5">{item.degree}</p>
+            <p className="entry-description">{item.degree}</p>
             <p className="meta mt-1">
               {item.highlighted.description} · {item.year}
             </p>

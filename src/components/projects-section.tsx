@@ -35,10 +35,12 @@ export function ProjectList({ compact = false }: { compact?: boolean }) {
                   {project.title}
                   <ArrowRight
                     aria-hidden="true"
-                    className="mt-0.5 size-5 shrink-0"
+                    className="mt-0.5 size-5 shrink-0 text-muted-foreground group-hover:text-ember"
                   />
                 </h3>
-                <p className="mt-1 text-foreground">{project.description}</p>
+                <p className="entry-description text-foreground">
+                  {project.description}
+                </p>
                 <p className="meta mt-1">{project.dates}</p>
               </a>
             ) : (

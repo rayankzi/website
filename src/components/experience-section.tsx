@@ -27,11 +27,11 @@ export function ExperienceSection() {
             <li key={`${item.company}-${item.start}`}>
               <details className="group">
                 <summary className="flex list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
-                  <span className="flex flex-col gap-0.5">
+                  <span className="flex flex-col">
                     <span className="font-bold leading-snug tracking-tight group-open:text-ember group-hover:text-ember">
                       {item.company}
                     </span>
-                    <span className="leading-snug">{item.role}</span>
+                    <span className="entry-description">{item.role}</span>
                     <RoleMeta {...item} />
                   </span>
                   <Plus
