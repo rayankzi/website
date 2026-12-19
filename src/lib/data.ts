@@ -44,6 +44,9 @@ export interface WorkExperience {
   role: string;
   company: string;
   location: string;
+  logo?: string;
+  /** One sentence for the home page, shown while the role is current */
+  summary?: string;
   longBullets: string[];
 }
 
@@ -53,6 +56,9 @@ export const workExperience: WorkExperience[] = [
     role: "Undergraduate Research Assistant",
     location: "Tempe, AZ",
     start: "2026-04",
+    logo: "/images/logos/asu.png",
+    summary:
+      "Improving AI-assisted lecture slide generation and video generation pipelines on lab projects",
     longBullets: [
       "Expanded the slide-generation pipeline for the *Instructional Agents* paper (EACL 2026) to **30+** HTML/CSS presentation styles by adding an agent step that picks a style from course content and user preferences",
       "Enabled offline HTML, PDF, and PPTX exports of LLM-generated Beamer (LaTeX) slides by engineering a Python renderer with Playwright-based export, verified by **180+** unit tests",
@@ -64,6 +70,9 @@ export const workExperience: WorkExperience[] = [
     role: "Technology Consultant",
     location: "Tempe, AZ",
     start: "2026-08",
+    logo: "/images/logos/asu.png",
+    summary:
+      "Assist and advise ASU students and faculty with their tech issues and concerns",
     longBullets: [
       "Resolve software, account, and network issues for users of all technical levels by diagnosing root causes and explaining fixes in plain language",
       "Help **15+** students and faculty each week get the right tools running by advising on software installation, technology selection, and best practices",
@@ -75,6 +84,9 @@ export const workExperience: WorkExperience[] = [
     role: "Undergraduate Learning Assistant (UGLA), FSE 100",
     location: "Tempe, AZ",
     start: "2026-08",
+    logo: "/images/logos/asu.png",
+    summary:
+      "Mentor 40+ first year engineering students on what engineering is about and their coding and hardware projects",
     longBullets: [
       "Mentor **40+** first-year engineering students across 2 sections of FSE 100 through hands-on team design projects",
       "Guide students in debugging their Arduino builds by working with them through their sensor and motor circuits and C++ code",
@@ -149,12 +161,16 @@ export const education = [
     year: "May 2028",
     degree: "Bachelor of Science, Computer Science (Artificial Intelligence)",
     university: "Arizona State University",
+    logo: "/images/logos/asu.png",
     highlighted: {
       text: "Honors",
       description: "Barrett, the Honors College",
     },
-    description: [
-      "Relevant Coursework: Data Structures and Algorithms, Cybersecurity, Engineering Statistics and Probability, Applied Linear Algebra",
+    coursework: [
+      "Data Structures and Algorithms",
+      "Cybersecurity",
+      "Computing in C/C++ and Assembly",
+      "Applied Linear Algebra",
     ],
   },
 ];
@@ -163,6 +179,7 @@ export interface Project {
   title: string;
   dates: string;
   description: string;
+  image: { url: string; alt: string; width: number; height: number };
   tech: string[];
   role?: string;
   location?: string;
@@ -173,8 +190,13 @@ export const projects: Project[] = [
   {
     title: "Pennyshelf",
     dates: "Nov 2026",
-    description:
-      "An AI invoice reader that checks totals and dates, with a dedicated invoice inbox for each store.",
+    description: "An AI invoice reader that double-checks totals and dates.",
+    image: {
+      url: "/images/projects/pennyshelf-receipt.webp",
+      alt: "A stained sample receipt next to the lines Pennyshelf read from it, with the unreadable line flagged",
+      width: 769,
+      height: 481,
+    },
     tech: ["Python", "FastAPI", "React JS", "Typescript"],
     bullets: [
       "Built an AI invoice reader that matched every line total on **94%** of **50** messy receipt photos by pairing Claude Sonnet 5.5 with total and date checks",
@@ -185,8 +207,13 @@ export const projects: Project[] = [
   {
     title: "Meshtastic Weather Dashboard",
     dates: "Aug 2026 to Present",
-    description:
-      "A dashboard that compares Meshtastic weather readings with government data to diagnose collection issues.",
+    description: "Compares Meshtastic weather readings with government data.",
+    image: {
+      url: "/images/projects/meshtastic-chart.webp",
+      alt: "A chart from the dashboard that groups weather nodes by how far their temperature readings are off",
+      width: 1500,
+      height: 938,
+    },
     tech: ["Python", "Numpy", "Pandas", "Streamlit"],
     role: "Team Lead & Lead Engineer",
     location: "Tempe, AZ",

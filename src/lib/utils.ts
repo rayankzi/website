@@ -73,3 +73,11 @@ export function parseYearMonth(value: string) {
 export function formatYearMonth(value: string) {
   return shortMonthFormatter.format(parseYearMonth(value));
 }
+
+/** Turns a title into an id for in-page links */
+export function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
